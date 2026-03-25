@@ -1,0 +1,58 @@
+{
+  "document": {
+    "document-id": "machine-root.system.spec.v1",
+    "title": "Machine Root System Specification",
+    "tags": ["machineroot", "registry", "discovery", "system"],
+    "purpose": "Define a minimal system for locating named resources on a local machine.",
+    "conversation": "https://chatgpt.com/c/69c409a1-22e4-83e8-af6d-3272197ee231"
+  },
+
+  "vision": [
+    "Provide a single, simple way for programs, scripts, and AIs to locate important resources on a machine.",
+    "Avoid complex configuration systems by using a single JSON file with direct key-to-location mappings.",
+    "Enable systems to interoperate by agreeing on shared names for important locations."
+  ],
+
+  "format": [
+    "The machine root file is a JSON object.",
+    "Each key is a string identifier.",
+    "Each value is a string representing a location (typically a filesystem path).",
+    "No additional structure is required.",
+    "The machine root file is named 'machine-root.json'."
+  ],
+
+  "example": {
+    "zoo.projects": "C:/lion/zoo/projects",
+    "filetalk.registry": "C:/lion/filetalk/service-registry.json",
+    "librarian.main": "C:/lion/librarian/registry.json"
+  },
+
+  "resolution-process": {
+    "description": "The system resolves the machine root file by checking candidate locations in order.  The first existing file found is used.",
+    "order": [
+      "If the MACHINE_ROOT environment variable is set and the referenced file exists, use it.",
+      "If a file named 'machine-root.json' exists in the current working directory, use it.",
+      "If a file named 'machine-root.json' exists in the user's home directory, use it.",
+      "If a file named 'machine-root.json' exists at the machine level, use it.",
+      "If none are found, resolution fails and the system should report that no machine root file is available."
+    ],
+    "platform-notes": {
+      "windows": [
+        "User home directory is typically C:/Users/<username>/.",
+        "Machine-level path is typically C:/machine-root.json."
+      ],
+      "linux": [
+        "User home directory is typically /home/<username>/ or as defined by $HOME.",
+        "Machine-level path is typically /etc/machine-root.json."
+      ]
+    }
+  },
+
+  "principles": [
+    "Keep the format minimal and easy to parse.",
+    "Prefer stable names (keys) and allow locations (values) to change.",
+    "Do not embed metadata; use other files for richer descriptions.",
+    "Allow layering via resolution order (environment, local, user, machine).",
+    "Ensure the system is usable by both humans and simple programs."
+  ]
+}

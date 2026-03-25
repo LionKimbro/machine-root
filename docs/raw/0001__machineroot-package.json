@@ -1,0 +1,124 @@
+{
+  "document": {
+    "document-id": "machine-root.package.description.v1",
+    "title": "MachineRoot Python Package Description",
+    "tags": ["machineroot", "python", "registry", "cli", "api"],
+    "purpose": "Describe the Python package and CLI interface for interacting with the Machine Root system."
+  },
+
+  "overview": [
+    "The machineroot package provides a minimal interface for locating and interacting with the machine-root.json registry.",
+    "It supports both a Python API and a command-line interface.",
+    "The package enables programs, scripts, and AIs to resolve named resources on a machine using a shared registry."
+  ],
+
+  "python-api": {
+    "description": "The Python API provides simple functions for resolving and modifying machine root entries.",
+    "functions": {
+      "get": {
+        "signature": "machineroot.get(key: str) -> str",
+        "description": "Return the value associated with the given key.",
+        "errors": [
+          "Raises MachineRootNotFoundError if no machine-root.json file can be resolved.",
+          "Raises MachineRootKeyError if the key does not exist."
+        ]
+      },
+      "set": {
+        "signature": "machineroot.set(key: str, value: str) -> None",
+        "description": "Set or update the value for the given key in the active machine root file.",
+        "errors": [
+          "Raises MachineRootNotFoundError if no machine-root.json file can be resolved."
+        ]
+      },
+      "delete": {
+        "signature": "machineroot.delete(key: str) -> None",
+        "description": "Delete the entry for the given key from the active machine root file.",
+        "errors": [
+          "Raises MachineRootNotFoundError if no machine-root.json file can be resolved.",
+          "Raises MachineRootKeyError if the key does not exist."
+        ]
+      },
+      "keys": {
+        "signature": "machineroot.keys() -> List[str]",
+        "description": "Return a list of all keys in the active machine root file.",
+        "errors": [
+          "Raises MachineRootNotFoundError if no machine-root.json file can be resolved."
+        ]
+      },
+      "locate": {
+        "signature": "machineroot.locate() -> str",
+        "description": "Return the path to the machine-root.json file currently in use.",
+        "errors": [
+          "Raises MachineRootNotFoundError if no machine-root.json file can be resolved."
+        ]
+      }
+    },
+
+    "exceptions": {
+      "MachineRootError": {
+        "description": "Base exception for all MachineRoot-related errors."
+      },
+      "MachineRootNotFoundError": {
+        "base": "MachineRootError",
+        "description": "Raised when no machine-root.json file can be found."
+      },
+      "MachineRootKeyError": {
+        "base": "KeyError",
+        "description": "Raised when a key is not present in the machine-root.json file."
+      }
+    }
+  },
+
+  "cli": {
+    "description": "The package installs a command-line tool named 'machine-root'.",
+    "commands": {
+      "create": {
+        "usage": "machine-root create",
+        "description": "Create an empty machine-root.json file in the user's home directory. Fails if the file already exists."
+      },
+      "get": {
+        "usage": "machine-root get <key>",
+        "description": "Print the value associated with the given key. Fails if the file or key does not exist."
+      },
+      "set": {
+        "usage": "machine-root set <key> <value>",
+        "description": "Set or update the value for the given key. Fails if the file does not exist."
+      },
+      "delete": {
+        "usage": "machine-root delete <key>",
+        "description": "Delete the entry for the given key. Fails if the file or key does not exist."
+      },
+      "keys": {
+        "usage": "machine-root keys",
+        "description": "List all keys in the active machine root file. Fails if the file does not exist."
+      },
+      "locate": {
+        "usage": "machine-root locate",
+        "description": "Print the path to the machine-root.json file currently in use. Fails if no file exists."
+      },
+      "help": {
+        "usage": "machine-root help",
+        "description": "Display usage information and available commands."
+      }
+    }
+  },
+
+  "resolution": {
+    "description": "All API and CLI operations use the Machine Root resolution process to locate the active registry file.",
+    "notes": [
+      "The same resolution logic is used across both Python API and CLI.",
+      "The resolved file is the target for all read and write operations."
+    ]
+  },
+
+  "design-principles": [
+    "Require explicit creation of the machine root file.",
+    "Fail clearly when the system is not initialized.",
+    "Provide specific exceptions for clarity and debuggability.",
+    "Keep the API surface minimal and obvious.",
+    "Ensure parity between CLI and Python API.",
+    "Favor direct key-value access over abstraction.",
+    "Make all operations fast and dependency-free.",
+    "Allow the system to be used interactively, programmatically, and by AIs."
+  ]
+}

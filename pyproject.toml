@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "machine-root"
+version = "0.1.0"
+requires-python = ">=3.11"
+license = { text = "CC0-1.0" }
+
+[project.scripts]
+machine-root = "machineroot.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/machineroot"]
